@@ -1,267 +1,224 @@
-<link rel="stylesheet" href="{ %static 'css/index2.css'% }">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+{% extends 'base.html' %}
 
+{% block content %}
 <style>
-  body {
+  .search-results-page {
+    min-height: 70vh;
+    padding: 54px 0 80px;
+    background: #f8f7f4;
+    color: #211f1b;
+  }
+
+  .search-results-wrap {
+    max-width: 1320px;
+  }
+
+  .search-results-eyebrow {
+    margin: 0 0 9px;
+    color: #8b7758;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .search-results-title {
     margin: 0;
-    font-family: "bodoni moda";
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 500;
   }
 
-
-  .navbar-custom {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    z-index: 10;
-    background-color: #111111;
-  }
-
-  .logo {
-    font-size: 28px;
-    font-weight: 600;
-  }
-
-  .nav-center a {
-    color: white;
-    margin: 0 12px;
-    text-decoration: none;
+  .search-results-description {
+    margin: 10px 0 28px;
+    color: #77736c;
     font-size: 14px;
+  }
+
+  .search-results-form {
+    display: flex;
+    max-width: 620px;
+    gap: 10px;
+    margin-bottom: 42px;
+  }
+
+  .search-results-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid #d8d2c7;
+    border-radius: 2px;
+    background: #fff;
+    color: #211f1b;
+  }
+
+  .search-results-input:focus {
+    border-color: #9c855e;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(156, 133, 94, .14);
+  }
+
+  .search-results-submit {
+    min-width: 112px;
+    height: 48px;
+    padding: 0 18px;
+    border: 1px solid #211f1b;
+    border-radius: 2px;
+    background: #211f1b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+  }
+
+  .search-results-submit:hover {
+    background: #fff;
+    color: #211f1b;
+  }
+
+  .search-results-count {
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e1d9;
+    color: #77736c;
+    font-size: 12px;
     letter-spacing: 1px;
+    text-transform: uppercase;
   }
 
-.icons a {
-    color: white;
-    margin-left: 15px;
-    font-size: 14px;
+  .search-results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .search-result-card {
+    min-width: 0;
+  }
+
+  .search-result-image-wrap {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: #efede8;
+  }
+
+  .search-result-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform .4s ease;
+  }
+
+  .search-result-card:hover .search-result-image {
+    transform: scale(1.035);
+  }
+
+  .search-result-info {
+    padding: 14px 2px 0;
+  }
+
+  .search-result-category {
+    margin: 0 0 5px;
+    color: #8b7758;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  .search-result-name {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .search-result-name a {
+    color: inherit;
     text-decoration: none;
   }
 
-  .hero-content {
-    height: 100%;
+  .search-result-name a:hover {
+    color: #8b7758;
   }
 
-  .hero h1 {
-    font-size: 150px;
-    font-weight: lighter;
-    letter-spacing: 3px;
-    padding-left: 230px;
-
-
+  .search-result-price {
+    margin: 8px 0 0;
+    color: #4e4a43;
+    font-size: 13px;
   }
 
+  @media (max-width: 991px) {
+    .search-results-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 
+  @media (max-width: 767px) {
+    .search-results-page {
+      padding: 36px 0 56px;
+    }
 
+    .search-results-form {
+      margin-bottom: 32px;
+    }
+
+    .search-results-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 12px;
+    }
+
+    .search-result-name {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .search-results-form {
+      flex-direction: column;
+    }
+
+    .search-results-submit {
+      width: 100%;
+    }
+  }
 </style>
-</head>
 
-<body>
+<main class="search-results-page">
+  <div class="container search-results-wrap">
+    <p class="search-results-eyebrow">Naveena Collection</p>
+    <h1 class="search-results-title">Search Results</h1>
+    <p class="search-results-description">Products in “{{ search_term }}”</p>
 
-  <!-- Navbar -->
+    <form class="search-results-form" method="POST" action="{% url 'search' %}">
+      {% csrf_token %}
+      <input class="search-results-input" type="search" name="searched" value="{{ search_term }}" placeholder="Search products or categories" aria-label="Search products or categories">
+      <button class="search-results-submit" type="submit">Search</button>
+    </form>
 
-  <nav class="navbar navbar-expand-lg navbar-custom px-4">
-    <div class="container-fluid">
-
-
-      <div class="logo text-white">Naveena</div>
-      <div class="mx-auto d-none d-lg-flex nav-center">
-        <a href="{% url 'home' %}">HOME</a>
-        <a href="{% url 'about' %}">ABOUT</a>
-        <a href="{% url 'product' %}">PRODUCT</a>
-
-        <div class="dropdown">
-        <a href="#"
-           class="dropdown-toggle"
-           data-bs-toggle="dropdown"
-           aria-expanded="false">
-            CATEGORY
-        </a>
-
-        <ul class="dropdown-menu" style="background-color: black;">
-
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Babydoll Nightwear' %}">
-                    Babydoll Nightwear
-                </a>
-            </li>
-
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Casual Wear' %}">
-                    Casual Wear
-                </a>
-            </li>
-
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Party Wear' %}">
-                    Party Wear
-                </a>
-            </li>
-
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Traditional Wear' %}">
-                    Formal Wear
-                </a>
-            </li>
-
-             <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Western Wear' %}">
-                    Formal Wear
-                </a>
-            </li>
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Modern' %}">
-                   Modern
-                </a>
-            </li>
-        </ul>
-    </div>
-        </div>
-
-       
-
-      </div>
-
-      <div class="icons" >
-        <a href="{% url 'login' %}">LOGIN</a>
-        <a href="{% url 'signup' %}">SIGN UP</a>
-        <a href="#">SEARCH</a>
-        <a href="{% url 'wishlist' %}">LIKE(0)</a>
-        <a href="{% url 'cart_add' %}"> CART (0)</a>
-
-      </div>
-  </nav>
-
-<div class="container-fluid" style="overflow:hidden">
-    <div class="row">
-
-            <div class="col-12">
-                <br><br>
-
-
-                <!-- Search Card -->
-                <div class="card">
-                    <div class="card-header">
-                    </div>
-                    <div class="card-body">
-                        <form method="POST" action="{% url 'search' %}">
-                            {% csrf_token %}
-                            <div class="mb-3" style="padding-left: 1500px;">
-                                <input type="text" class="form-control"
-                                       placeholder="Search products" name="searched">
-                            </div>
-                            <button type="submit" class="btn btn-secondary " style="margin-left: 1730px;">
-                                Search Products
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-
-                <br><br>
-
-
-                <!-- Search Results Section -->
-                <div class="row gx-4 gx-lg-4 row-cols-2 row-cols-md-3 row-cols-xl-6 justify-content-center">
-
-
-                    {% if searched %}
-                        {% for product in searched %}
-                       
-                            {% if product.is_sale %}
-                            <div class="col mb-5">
-                                <div class="card h-100">
-
-
-                                    <!-- Sale Badge -->
-                                    <div class=" badge bg-dark text-white position-absolute "
-                                         style=" top: 0.5rem; right: 0.5rem ">Sale</div>
-
-
-                                    <!-- Product Image -->
-                                    <img class="card-img-top" src="{{ product.image.url }}" alt="..."
-                                         width="200px" height="250px"/>
-
-
-                                    <!-- Product Details -->
-                                    <div class="card-body p-4">
-                                        <div class="text-center">
-                                            <h5 class="fw-bolder">{{ product.name }}</h5>
-
-
-                                            <div class="d-flex justify-content-center small text-warning mb-2">
-                                                <div class="bi-star-fill"></div>
-                                                &nbsp;&nbsp;Sale!&nbsp;&nbsp;
-                                                <div class="bi-star-fill"></div>
-                                            </div>
-
-
-                                            <strike>${{ product.price }}</strike>
-                                            &nbsp;
-                                            ${{ product.sale_price }}
-                                        </div>
-                                    </div>
-
-
-                                    <!-- Product Actions -->
-                                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                        <div class="text-center">
-                                            <a class="btn btn-outline-dark mt-auto" href="{% url 'productsdet' product.id %}">
-                                                View product
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            {% else %}
-
-
-                            <!-- Product Without Sale -->
-                            <div class="col mb-5">
-                                <div class="card h-100">
-
-
-                                    <img class="card-img-top" src="{{ product.image.url }}"
-                                         width="300px" height="300px" alt="..."/>
-
-
-                                    <div class="card-body p-4">
-                                        <div class="text-center">
-                                            <h5 class="fw-bolder">{{ product.name }}</h5>
-                                            ${{ product.price }}
-                                        </div>
-                                    </div>
-
-
-                                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                        <div class="text-center">
-                                            <a class="btn btn-outline-dark mt-auto"
-                                               href="{% url 'productsdet' product.id %}">
-                                                View product
-                                            </a>
-                                        </div>
-                                    </div>
-
-
-                                </div>
-                            </div>
-
-
-                            {% endif %}
-                        {% endfor %}
-                    {% endif %}
-
-
-                </div>
-
-
+    {% if searched %}
+      <p class="search-results-count">Matching products</p>
+      <div class="search-results-grid">
+        {% for product in searched %}
+          <article class="search-result-card">
+            <a class="search-result-image-wrap" href="{% url 'productsdet' product.id %}" aria-label="View {{ product.name }}">
+              <img class="search-result-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+            </a>
+            <div class="search-result-info">
+              <p class="search-result-category">{{ product.category.name }}</p>
+              <h2 class="search-result-name"><a href="{% url 'productsdet' product.id %}">{{ product.name }}</a></h2>
+              <p class="search-result-price">${{ product.price }}</p>
             </div>
-    
-    </div>
-</div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

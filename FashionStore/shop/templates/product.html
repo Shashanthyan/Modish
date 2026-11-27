@@ -1,200 +1,229 @@
-{% load static %}
+{% extends 'base.html' %}
+
 {% block content %}
-
-
-<link rel="stylesheet" href="{ %static 'css/index2.css'% }">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
 <style>
-  body {
+  .shop-page {
+    min-height: 70vh;
+    padding: 54px 0 80px;
+    background: #fff;
+    color: #191919;
+  }
+
+  .shop-layout {
+    max-width: 1420px;
+    padding: 0 clamp(16px, 4vw, 56px);
+  }
+
+  .shop-main {
+    padding: 0;
+  }
+
+  .shop-heading-row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e6e3dd;
+  }
+
+  .shop-eyebrow {
+    margin: 0 0 8px;
+    color: #8b7758;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .shop-heading {
     margin: 0;
-    font-family: "bodoni moda";
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 4.5vw, 54px);
+    font-weight: 500;
+    line-height: 1.1;
   }
 
+  .shop-subtitle {
+    max-width: 290px;
+    margin: 0 0 4px;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: right;
+  }
 
-  .navbar-custom {
-    position: absolute;
-    top: 0;
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 34px 20px;
+  }
+
+  .shop-product {
+    min-width: 0;
+  }
+
+  .shop-product-image-wrap {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: #f3f1ed;
+  }
+
+  .shop-product-image {
+    display: block;
     width: 100%;
-    z-index: 10;
-    background-color: #111111;
-  }
-
-  .logo {
-    font-size: 28px;
-    font-weight: 600;
-  }
-
-  .nav-center a {
-    color: white;
-    margin: 0 12px;
-    text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 1px;
-  }
-
-.icons a {
-    color: white;
-    margin-left: 15px;
-    font-size: 14px;
-    text-decoration: none;
-  }
-
-  .hero-content {
     height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform .45s ease;
   }
 
-  .hero h1 {
-    font-size: 150px;
-    font-weight: lighter;
-    letter-spacing: 3px;
-    padding-left: 230px;
+  .shop-product:hover .shop-product-image {
+    transform: scale(1.04);
+  }
 
+  .shop-view-label {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, .94);
+    color: #191919;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+
+  .shop-product:hover .shop-view-label,
+  .shop-product-image-wrap:focus-visible .shop-view-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .shop-product-info {
+    padding: 14px 2px 0;
+  }
+
+  .shop-product-name {
+    margin: 0;
+    color: #191919;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .shop-product-name a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .shop-product-name a:hover {
+    color: #8b7758;
+  }
+
+  .shop-product-price {
+    margin: 8px 0 0;
+    color: #4d4d4d;
+    font-size: 13px;
+  }
+
+  .shop-empty {
+    padding: 60px 20px;
+    background: #f7f6f3;
+    color: #777;
+    text-align: center;
+  }
+
+  @media (max-width: 991px) {
+    .shop-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
   }
 
+  @media (max-width: 767px) {
+    .shop-page {
+      padding: 34px 0 56px;
+    }
 
+    .shop-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 12px;
+    }
 
+    .shop-heading-row {
+      display: block;
+      margin-bottom: 22px;
+    }
+
+    .shop-subtitle {
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .shop-product-name {
+      font-size: 16px;
+    }
+
+    .shop-view-label {
+      right: 8px;
+      bottom: 8px;
+      left: 8px;
+      padding: 9px;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .shop-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
-</head>
 
-<body>
-
-  <!-- Navbar -->
-
-  <nav class="navbar navbar-expand-lg navbar-custom px-4">
-    <div class="container-fluid">
-
-
-      <div class="logo text-white">Naveena</div>
-      <div class="mx-auto d-none d-lg-flex nav-center">
-        <a href="{% url 'home' %}">HOME</a>
-        <a href="{% url 'about' %}">ABOUT</a>
-        <a href="{% url 'product' %}">PRODUCT</a>
-
-        <div class="dropdown">
-        <a href="#"
-           class="dropdown-toggle"
-           data-bs-toggle="dropdown"
-           aria-expanded="false">
-            CATEGORY
-        </a>
-
-        <ul class="dropdown-menu" style="background-color: black;">
-
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Babydoll Nightwear' %}">
-                    Babydoll Nightwear
-                </a>
-            </li>
-
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Casual Wear' %}">
-                    Casual Wear
-                </a>
-            </li>
-
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Party Wear' %}">
-                    Party Wear
-                </a>
-            </li>
-
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Traditional Wear' %}">
-                    Formal Wear
-                </a>
-            </li>
-
-             <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Western Wear' %}">
-                    Formal Wear
-                </a>
-            </li>
-            <li>
-                <a class="dropdown-item"
-                   href="{% url 'category' 'Modern' %}">
-                   Modern
-                </a>
-            </li>
-        </ul>
-    </div>
+<main class="shop-page">
+  <div class="container-fluid shop-layout">
+    <section class="shop-main" aria-labelledby="shop-heading">
+        <div class="shop-heading-row">
+          <div>
+            <p class="shop-eyebrow">Naveena Collection</p>
+            <h1 class="shop-heading" id="shop-heading">Shop All</h1>
+          </div>
+          <p class="shop-subtitle">Find considered styles for everyday moments and special occasions.</p>
         </div>
 
-       
-
-      </div>
-
-      <div class="icons" >
-        <a href="{% url 'login' %}">LOGIN</a>
-        <a href="{% url 'signup' %}">SIGN UP</a>
-        <a href="#">SEARCH</a>
-        <a href="{% url 'wishlist' %}">LIKE(0)</a>
-        <a href="{% url 'cart_add' %}"> CART (0)</a>
-
-      </div>
-  </nav>
-
-  
-<div class="container py-5">
-<br><br><br>
-
-
-    <div class="row g-4">
-
-
-        {% for product in products %}
-        <div class="col-md-3 col-sm-6">
-            <div class="card shadow-sm h-100 position-relative">
-
-
-                <!-- Sale Badge -->
-                {% if product.is_sale %}
-                <div class="badge bg-danger position-absolute" style="top:10px; right:10px;">
-                    SALE
+        {% if products %}
+          <div class="shop-grid">
+            {% for product in products %}
+              <article class="shop-product">
+                <a class="shop-product-image-wrap" href="{% url 'productsdet' product.id %}" aria-label="View {{ product.name }}">
+                  <img class="shop-product-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+                  <span class="shop-view-label">View Product</span>
+                </a>
+                <div class="shop-product-info">
+                  <h2 class="shop-product-name">
+                    <a href="{% url 'productsdet' product.id %}">{{ product.name }}</a>
+                  </h2>
+                  <p class="shop-product-price">${{ product.price }}</p>
                 </div>
-                {% endif %}
-
-
-                <!-- Product Image -->
-                <img src="{{ product.image.url }}" class="card-img-top" style="height:400px;">
-
-
-                <div class="card-body text-center">
-                    <h5 class="card-title">{{ product.name }}</h5>
-
-
-                    {% if product.is_sale %}
-                        <p class="card-text fw-bold text-danger">
-                            <strike>${{ product.price }}</strike>
-                            &nbsp; ${{ product.sale_price }}
-                        </p>
-                    {% else %}
-                        <p class="card-text fw-bold">${{ product.price }}</p>
-                    {% endif %}
-                </div>
-
-
-                <div class="card-footer text-center bg-white border-0 pb-3">
-                    <a href="{% url 'productsdet' product.id %}" class="btn btn-dark btn-sm">View Product</a>
-                </div>
-
-
-            </div>
-        </div>
-        {% endfor %}
-
-
-    </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-
-
-</div>
-
-
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="shop-empty">No products are available right now. Please check back soon.</div>
+        {% endif %}
+    </section>
+  </div>
+</main>
 {% endblock %}

@@ -1,0 +1,24 @@
+{% load static %}
+<header class="site-navbar">
+  <a class="site-navbar-logo" href="{% url 'home' %}">Modish</a>
+
+  <nav class="site-navbar-links" aria-label="Main navigation">
+    <a href="{% url 'home' %}">HOME</a>
+    <a href="{% url 'about' %}">ABOUT</a>
+    <a href="{% url 'product' %}">PRODUCT</a>
+    <a href="{% url 'login' %}">LOGIN</a>
+    <a href="{% url 'signup' %}">SIGN UP</a>
+  </nav>
+
+  {% if show_nav_search %}
+    <form class="site-navbar-search" method="POST" action="{% url 'search' %}">
+      {% csrf_token %}
+      <input type="search" name="searched" placeholder="Search products" aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+  {% endif %}
+
+  <div class="site-navbar-actions">
+    <a href="{% url 'cart_summary' %}">CART (0)</a>
+  </div>
+</header>

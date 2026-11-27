@@ -3,7 +3,6 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from .forms import CustomUserCreationForm
 from .models import Product, Category
-from django.db.models import Q
 from cart.cart import Cart
 from django.http import JsonResponse
 from rest_framework.response import Response
@@ -16,12 +15,12 @@ from .models import Product
 
 # Create your views here.
 def home(request):
-    return render(request, 'home.html')
+    return render(request, 'home.html', {'show_nav_search': True})
 def about(request):
     return render(request, 'about.html')
 def product(request):
     products = Product.objects.all()
-    return render(request, 'product.html', {'products': products})
+    return render(request, 'product.html', {'products': products, 'show_nav_search': True})
 
 def producto(request,pk):
     product = Product.objects.get(id=pk)
@@ -61,9 +60,6 @@ def login_view(request):
 
     return render(request, "login.html")
 
-def wishlist(request):
-    return render(request, 'wishlist.html')
-
 def home_view(request):
     return render(request, 'home.html')
 
@@ -72,30 +68,38 @@ def category(request, category_name):
     return render(request, 'category.html', {'products': products})
 
 def search(request):
-    if request.method == "POST":
-        searched = request.POST.get('searched', '').strip()
+    if request.method != "POST":
+        return redirect('product')
 
+    searched_term = request.POST.get('searched', '').strip()
+    if not searched_term:
+        messages.warning(request, "Please enter a product name.")
+        return redirect('product')
 
-        if searched == "":
-            messages.warning(request, "Please enter a product name.")
-            return render(request, "search.html", {})
+    product = Product.objects.filter(name__iexact=searched_term).first()
+    if product is not None:
+        return redirect('productsdet', pk=product.id)
 
+    category_products = Product.objects.filter(category__name__iexact=searched_term)
+    if category_products.exists():
+        return render(request, "search.html", {
+            'searched': category_products,
+            'search_term': searched_term,
+        })
 
-        products = Product.objects.filter(
-    Q(name__icontains=searched) |
-    Q(category__name__icontains=searched)
-)
+    product = Product.objects.filter(name__icontains=searched_term).first()
+    if product is not None:
+        return redirect('productsdet', pk=product.id)
 
+    category_products = Product.objects.filter(category__name__icontains=searched_term)
+    if category_products.exists():
+        return render(request, "search.html", {
+            'searched': category_products,
+            'search_term': searched_term,
+        })
 
-        if not products:
-            messages.error(request, "No matching products found.")
-            return render(request, "search.html", {})
-
-
-        return render(request, "search.html", {'searched': products})
-
-
-    return render(request, "search.html", {})
+    messages.error(request, "No matching products found.")
+    return redirect('product')
 
 
 

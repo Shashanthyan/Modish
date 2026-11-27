@@ -14,8 +14,6 @@ urlpatterns = [
     # path('cart/', views.cart, name='cart'),
     path('signup/', views.signup, name='signup'),
     path('login/', views.login_view, name='login'),
-    path('wishlist/', views.wishlist, name='wishlist'),
-
     # Category
     path('category/<str:category_name>/', views.category, name='category'),
     #search

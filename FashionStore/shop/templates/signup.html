@@ -1,143 +1,208 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Modish Hero</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- CSS -->
-    <link rel="stylesheet" href="{%static 'css/index5.css'%}">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Google Font for classy serif look -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+{% block extra_head %}
+<style>
+  .signup-hero {
+    display: flex;
+    min-height: 520px;
+    align-items: center;
+    background:
+      linear-gradient(rgba(10, 10, 10, .38), rgba(10, 10, 10, .48)),
+      url("{% static 'images/video.jpg' %}") center / cover no-repeat;
+    color: #fff;
+  }
 
-    <style>
-        body {
-            margin: 0;
-            font-family: "bodoni moda";
-        }   
+  .signup-hero-content {
+    padding: 70px 0;
+  }
 
-        .hero {
-            height: 100px;
-            background:  url({% static 'images/video.jpg'%})center/cover no-repeat ;
-            height: 700px;
-            color: white;
-            position: relative; 
-        }
+  .signup-hero-title {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(58px, 10vw, 140px);
+    font-weight: 400;
+    letter-spacing: 3px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
 
-        .navbar-custom {
-            position: absolute;
-            top: 0;
-            width: 100%;
-            z-index: 10;
-            background-color:#111111;
-        }
+  .signup-hero-crumb {
+    margin: 22px 0 0;
+    color: rgba(255, 255, 255, .85);
+    font-size: 13px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+  }
 
-        .logo {
-            font-size: 28px;
-            font-weight: 600;
-        }
+  .signup-hero-crumb a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-        .nav-center a {
-            color: white;
-            margin: 0 15px;
-            text-decoration: none;
-            font-size: 14px;
-            letter-spacing: 1px;
-        }
+  .signup-hero-crumb a:hover {
+    color: #e2c998;
+  }
 
-        .icons a {
-            color: white;
-            margin-left: 15px;
-            font-size: 14px;
-            text-decoration: none;
-        }
+  .signup-section {
+    padding: 68px 16px 90px;
+    background: #f5f5f5;
+  }
 
-        .hero-content {
-            height: 100%;
-        }
+  .signup-wrapper {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 56px);
+    border: 1px solid #e5e1d9;
+    background: #fff;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .05);
+  }
 
-        .hero h1 {
-            font-size: 150px;
-            font-weight:lighter;
-            letter-spacing: 3px;
-            padding-left:280px;
-            }
+  .signup-tab {
+    margin: 0 0 14px;
+    color: #211f1b;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+  }
 
-        .btn {
-            color: rgb(255, 255, 255);
-            border: none;
-            font-size: 25px;
-            letter-spacing: 2px;
-            padding-left: 550px;
-           
-        }
-       
-    </style>
-</head>
+  .signup-top-line {
+    margin-bottom: 30px;
+    border-top: 1px solid #cfcfcf;
+  }
 
-<body>
+  .signup-section-title {
+    margin: 0 0 10px;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+  }
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-custom px-4">
-    <div class="container-fluid">
+  .signup-section-line {
+    margin-bottom: 26px;
+    border-top: 1px solid #d6d6d6;
+  }
 
-    
-        <div class="logo text-white">Naveena</div>
-        <div class="mx-auto d-none d-lg-flex nav-center">
-            <a href="{% url 'home' %}">HOME</a>
-            <a href="{% url 'about' %}">ABOUT</a>
-            <a href="{% url 'product' %}">PRODUCT</a>
-        </div>
+  .signup-form p {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0 0 18px;
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+  }
 
-        <div class="icons">
-            <a href="{% url 'login' %}">LOGIN</a>
-            <a href="{% url 'signup' %}">SIGN UP</a>
-            <a href="#">SEARCH</a>
-            <a href="{% url 'wishlist' %}">LIKE(0)</a>
-            <a href="{% url 'cart_add' %}"> CART  (0)</a>
-         
-        </div>
-    </div>
-</nav>
+  .signup-form input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 58px;
+    padding: 0 18px;
+    border: 1px solid #cfcfcf;
+    border-radius: 3px;
+    background: #fff;
+    color: #211f1b;
+    font-size: 15px;
+    font-weight: 400;
+  }
 
+  .signup-form input:focus {
+    border-color: #8b7758;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(139, 119, 88, .14);
+  }
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="container hero-content d-flex align-items-center ">
-        <div class="row">
-            <div class="col1">
-                <h1>ACCOUNT</h1>
-                <button class="btn">Home/Page/Shop</button>
-            </div>
-        </div>
-    </div>
+  .signup-form .helptext {
+    color: #777;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  .signup-form ul.errorlist {
+    margin: 0;
+    padding: 9px 12px;
+    border-left: 3px solid #a75f50;
+    background: #fbf2ef;
+    color: #7b3f34;
+    font-size: 12px;
+    font-weight: 400;
+    list-style: none;
+  }
+
+  .signup-submit {
+    width: 100%;
+    min-height: 60px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 3px;
+    background: #111820;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background-color .2s ease;
+  }
+
+  .signup-submit:hover {
+    background: #000;
+  }
+
+  .signup-login {
+    margin: 24px 0 0;
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .signup-login a {
+    color: #8b7758;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .signup-login a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    .signup-hero {
+      min-height: 360px;
+    }
+
+    .signup-section {
+      padding-top: 40px;
+      padding-bottom: 56px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="signup-hero">
+  <div class="container signup-hero-content">
+    <h1 class="signup-hero-title">Account</h1>
+    <p class="signup-hero-crumb"><a href="{% url 'home' %}">Home</a> / Sign Up</p>
+  </div>
 </section>
-<br><br><br><br>
 
+<main class="signup-section">
+  <section class="signup-wrapper" aria-labelledby="signup-heading">
+    <h2 class="signup-tab" id="signup-heading">Create Account</h2>
+    <div class="signup-top-line"></div>
+    <h3 class="signup-section-title">Register With Email</h3>
+    <div class="signup-section-line"></div>
 
-<h2>Register</h2>
-
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Sign Up</button>
+    <form class="signup-form" method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="signup-submit" type="submit">Sign Up</button>
     </form>
 
-    <p>Already have an account?
-        <a href="{% url 'login' %}">Login</a>
-    </p>
-
-    {% for message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
-
-</body>
-</html>
-
-</body>
-</html>
-
-    
+    <p class="signup-login">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+  </section>
+</main>
+{% endblock %}

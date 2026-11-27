@@ -1,4 +1,4 @@
-<!-- {% load static %}
+{% load static %}
 <!DOCTYPE html>
   <html lang="en">
   <head>
@@ -7,11 +7,13 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <!-- CSS -->
 <link rel="stylesheet" href="{%static 'css/index1.css'%}">
-Bootstrap CSS
+<!-- Bootstrap CSS -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-Google Font for classy serif look
+<!-- Google Font for classy serif look -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+{% block extra_head %}{% endblock %}
 
 <style>
   body {
@@ -26,34 +28,6 @@ Google Font for classy serif look
     color: white;
     position: relative;
     justify-content: center;
-  }
-
-  .navbar-custom {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    z-index: 10;
-    background-color: #111111;
-  }
-
-  .logo {
-    font-size: 28px;
-    font-weight: 600;
-  }
-
-  .nav-center a {
-    color: white;
-    margin: 0 15px;
-    text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 1px;
-  }
-
-  .icons a {
-    color: white;
-    margin-left: 10px;
-    font-size: 14px;
-    text-decoration: none;
   }
 
   .hero-content {
@@ -97,36 +71,15 @@ Google Font for classy serif look
 
   <!-- Navbar -->
 
-  <nav class="navbar navbar-expand-lg navbar-custom px-4">
-    <div class="container-fluid">
+  {% include "navbar.html" %}
 
-
-      <div class="logo text-white">Naveena</div>
-      <div class="mx-auto d-none d-lg-flex nav-center">
-        <a href="{% url 'home' %}">HOME</a>
-        <a href="{% url 'about' %}">ABOUT</a>
-        <a href="{% url 'product' %}">PRODUCT</a>
-       
-
-      </div>
-
-      <div class="icons">
-        <a href="{% url 'login' %}">LOGIN</a>
-        <a href="{% url 'signup' %}">SIGN UP</a>
-        <a href="#">SEARCH</a>
-        <a href="{% url 'wishlist' %}">LIKE(0)</a>
-      <form class="d-flex">
-                <a href="{% url 'cart_summary' %}" class="btn btn-outline-dark">
-                    <i class="bi-cart-fill me-1"></i>
-                    Cart
-                    <span class="badge bg-dark text-white ms-1 rounded-pill">0</span></a>
-            </form>
-
-
-
-      </div>
+  {% if messages %}
+    <div class="container site-messages" aria-live="polite">
+      {% for message in messages %}
+        <div class="site-message">{{ message }}</div>
+      {% endfor %}
     </div>
-  </nav>
+  {% endif %}
 
   {% block content %}
   {% endblock %}
@@ -201,6 +154,9 @@ Google Font for classy serif look
     <!-- <div class="copyright">
       © 2024 Modish. All rights reserved by
       <a href="#">TemplatesJungle</a>
-    </div>
+    </div> -->
 
-  </footer> 
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
